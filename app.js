@@ -1117,6 +1117,14 @@ function handleLogin(ev){
 
 /* ---------- 初始化 ---------- */
 function init(){
+  /* 進入網站一律不跳出任何表單視窗 */
+  closeArticleForm();
+  closeReader();
+  window.addEventListener("pageshow", function(){
+    closeArticleForm();
+    closeReader();
+  });
+
   /* 頁尾圖片來源 */
   $("#creditList").innerHTML = CREDITS.map(function(c){
     return '<li><a href="' + esc(c[1]) + '" target="_blank" rel="noopener">' + esc(c[0]) + "</a></li>";
