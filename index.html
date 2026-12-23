@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>守護牠們｜動物保護知識網</title>
+<meta name="description" content="守護牠們動物保護知識網：浪浪救援、TNR、野生動物保育、海洋保育知識專欄、物種圖鑑、救援指南與互動測驗。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- ===================== 前台 ===================== -->
+<div id="frontView">
+  <header class="site-header">
+    <nav class="nav container" aria-label="主選單">
+      <a class="brand" href="#top" aria-label="守護牠們首頁">
+        <span class="brand-paw" aria-hidden="true">🐾</span>
+        <span>守護牠們<small>動物保護知識網</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="開啟選單" aria-expanded="false">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#articles">知識專欄</a></li>
+        <li><a href="#species">物種圖鑑</a></li>
+        <li><a href="#rescue">救援指南</a></li>
+        <li><a href="#quiz">知識測驗</a></li>
+        <li><a href="#join">通報／參與</a></li>
+        <li><button class="btn btn-nav-admin" id="openAdminBtn" type="button">🔐 後台管理</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="eyebrow">🌿 每一個生命，都值得被溫柔以待</p>
+        <h1>守護牠們，<br>從<span class="hl">認識</span>開始。</h1>
+        <p class="hero-sub">這裡匯集浪浪救援、TNR、野生動物與海洋保育的實用知識。讀一篇文章、學一個救援步驟、完成一次通報——你就能成為牠們的守護者。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#articles">📚 開始閱讀知識</a>
+          <a class="btn btn-ghost" href="#join">🚨 通報需要幫助的動物</a>
+        </div>
+        <div class="hero-stats" role="list" aria-label="網站成果統計">
+          <div class="stat" role="listitem"><strong data-count="12846">0</strong><span>救援案件</span></div>
+          <div class="stat" role="listitem"><strong data-count="8932">0</strong><span>送養成功</span></div>
+          <div class="stat" role="listitem"><strong data-count="3560">0</strong><span>志工夥伴</span></div>
+          <div class="stat" role="listitem"><strong data-count="486" id="statArticles">0</strong><span>知識文章</span></div>
+        </div>
+      </div>
+      <figure class="hero-media">
+        <img src="https://images.squarespace-cdn.com/content/v1/67f9597d406768757fda02a9/2cc7caec-2577-4160-9e69-52e2305c8b92/unsplash-image-Ivzo69e18nk.jpg?format=1600w"
+             alt="一隻狗狗與一隻貓咪依偎在一起的溫馨照片" loading="eager"
+             onerror="this.onerror=null;this.src='https://envt.fr/wp-content/uploads/2022/04/alec-favale-Ivzo69e18nk-unsplash-scaled.jpg';">
+        <figcaption>領養代替購買，讓陪伴成為彼此的日常。</figcaption>
+        <div class="hero-badge" aria-hidden="true">❤️ 已協助 <b>8,932</b> 隻毛孩找到家</div>
+      </figure>
+    </section>
+
+    <!-- 知識專欄 -->
+    <section class="section container" id="articles">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">📖 KNOWLEDGE</p>
+          <h2>知識專欄</h2>
+          <p class="section-sub">從街頭浪浪到深海鯨鯊，用好懂的方式認識牠們的世界。點開文章可閱讀全文，愛心收藏會保存在你的裝置上。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="articleChips" role="group" aria-label="文章分類篩選"></div>
+        <div class="toolbar-right">
+          <label class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input type="search" id="articleSearch" placeholder="搜尋關鍵字…" aria-label="搜尋文章關鍵字">
+          </label>
+          <label class="sort-box">排序
+            <select id="articleSort" aria-label="文章排序方式">
+              <option value="new">最新</option>
+              <option value="hot">最熱門</option>
+            </select>
+          </label>
+          <label class="fav-toggle"><input type="checkbox" id="favOnly"> 只看收藏 ❤️</label>
+        </div>
+      </div>
+      <div class="card-grid" id="articleGrid"></div>
+      <p class="empty-note" id="articleEmpty" hidden>找不到符合條件的文章，換個關鍵字或分類試試 🐾</p>
+    </section>
+
+    <!-- 物種圖鑑 -->
+    <section class="section section-alt" id="species">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">🦉 SPECIES GUIDE</p>
+            <h2>物種圖鑑</h2>
+            <p class="section-sub">認識臺灣與世界各地需要被守護的物種，了解牠們的棲地與面臨的威脅。</p>
+          </div>
+        </div>
+        <div class="chips" id="speciesChips" role="group" aria-label="物種分類篩選"></div>
+        <div class="card-grid" id="speciesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 救援指南 -->
+    <section class="section container" id="rescue">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">🆘 RESCUE GUIDE</p>
+          <h2>救援指南：發現受傷動物怎麼辦？</h2>
+          <p class="section-sub">冷靜、觀察、通報——跟著五個步驟走，你的正確處置可能救牠一命。</p>
+        </div>
+      </div>
+      <div class="stepper card">
+        <div class="stepper-progress" aria-hidden="true"><div class="stepper-bar" id="stepperBar"></div></div>
+        <ol class="stepper-dots" id="stepperDots" aria-label="救援步驟進度"></ol>
+        <div class="stepper-body" id="stepperBody" aria-live="polite"></div>
+        <div class="stepper-nav">
+          <button class="btn btn-ghost" id="stepPrev" type="button">← 上一步</button>
+          <span class="stepper-count" id="stepCount"></span>
+          <button class="btn btn-primary" id="stepNext" type="button">下一步 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 知識測驗 -->
+    <section class="section section-alt" id="quiz">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">🧠 QUIZ</p>
+            <h2>動物保護知識測驗</h2>
+            <p class="section-sub">五道題目，立即回饋。看看你是不是合格的動物守護者！</p>
+          </div>
+        </div>
+        <div class="quiz card" id="quizBox" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 通報 / 參與 -->
+    <section class="section container" id="join">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">🤝 GET INVOLVED</p>
+          <h2>通報／參與</h2>
+          <p class="section-sub">看到需要幫助的流浪動物？填寫通報表單，我們會記錄下來（示範版保存在你的瀏覽器，後台可查看）。也歡迎報名志工與領養活動。</p>
+        </div>
+      </div>
+      <div class="join-grid">
+        <form class="card report-form" id="reportForm" novalidate>
+          <h3>🚨 通報流浪／受傷動物</h3>
+          <label>動物類型
+            <select id="repType" required>
+              <option value="">請選擇…</option>
+              <option>浪犬</option><option>浪貓</option><option>受傷野生動物</option>
+              <option>海洋動物擱淺</option><option>其他</option>
+            </select>
+          </label>
+          <label>發現地點 <input type="text" id="repPlace" placeholder="例如：臺北市大安區和平東路二段" required></label>
+          <label>狀況描述 <textarea id="repDesc" rows="3" placeholder="例如：一隻黃色中型犬後腳受傷，躲在騎樓下，怕人…" required></textarea></label>
+          <label>聯絡電話 <input type="tel" id="repPhone" placeholder="09xx-xxx-xxx" required></label>
+          <label>緊急程度
+            <select id="repUrgency">
+              <option>一般</option><option>緊急</option><option>非常緊急</option>
+            </select>
+          </label>
+          <p class="form-error" id="reportError" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit">送出通報</button>
+          <p class="form-note">緊急狀況（動物在車道、大量出血）請先撥打 1999 或當地動物保護處專線。</p>
+        </form>
+        <div>
+          <h3 class="events-title">📅 近期志工／領養活動</h3>
+          <div class="events" id="eventList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="brand brand-footer"><span class="brand-paw" aria-hidden="true">🐾</span><span>守護牠們<small>動物保護知識網</small></span></p>
+        <p>以知識守護生命。本站為課程示範作品，通報與報名資料僅保存在你的瀏覽器（localStorage），不會上傳伺服器。</p>
+      </div>
+      <div>
+        <h4>快速連結</h4>
+        <ul>
+          <li><a href="#articles">知識專欄</a></li>
+          <li><a href="#species">物種圖鑑</a></li>
+          <li><a href="#rescue">救援指南</a></li>
+          <li><a href="#join">通報／參與</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>圖片來源（真實照片）</h4>
+        <ul class="credits" id="creditList"></ul>
+      </div>
+    </div>
+    <p class="copyright container">© 2026 守護牠們動物保護知識網 · 用愛與知識，陪牠們走更遠的路 🐾</p>
+  </footer>
+</div>
+
+<!-- 文章閱讀 Modal -->
+<div class="modal-backdrop" id="readerBackdrop" hidden>
+  <div class="modal reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <button class="modal-close" id="readerClose" aria-label="關閉文章">✕</button>
+    <div id="readerContent"></div>
+  </div>
+</div>
+
+<!-- ===================== 後台 ===================== -->
+<div id="adminView" hidden>
+  <!-- 登入 -->
+  <div class="login-wrap" id="loginWrap">
+    <form class="login-card card" id="loginForm">
+      <p class="brand brand-center"><span class="brand-paw" aria-hidden="true">🐾</span><span>守護牠們<small>後台管理系統</small></span></p>
+      <h2>管理者登入</h2>
+      <label>帳號 <input type="text" id="loginUser" autocomplete="username" placeholder="請輸入帳號" required></label>
+      <label>密碼 <input type="password" id="loginPass" autocomplete="current-password" placeholder="請輸入密碼" required></label>
+      <p class="form-error" id="loginError" role="alert" hidden>帳號或密碼錯誤，請再試一次。</p>
+      <button class="btn btn-primary btn-block" type="submit">登入後台</button>
+      <p class="login-hint">🎓 課程示範帳號：<b>admin</b> ／ 密碼：<b>paw2026</b></p>
+      <button class="btn btn-ghost btn-block" type="button" id="backToFrontFromLogin">← 回到前台</button>
+    </form>
+  </div>
+
+  <!-- 後台主體 -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <aside class="admin-sidebar" id="adminSidebar">
+      <p class="brand brand-admin"><span class="brand-paw" aria-hidden="true">🐾</span><span>守護牠們<small>後台管理</small></span></p>
+      <nav aria-label="後台選單">
+        <button class="side-link active" data-panel="dashboard" type="button">📊 儀表板</button>
+        <button class="side-link" data-panel="content" type="button">📝 內容管理</button>
+        <button class="side-link" data-panel="reports" type="button">🚨 通報管理 <span class="side-badge" id="pendingBadge">0</span></button>
+      </nav>
+      <div class="side-foot">
+        <button class="side-link" id="backToFrontBtn" type="button">🏠 回到前台</button>
+        <button class="side-link danger" id="logoutBtn" type="button">🚪 登出</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button class="nav-toggle admin-toggle" id="sidebarToggle" aria-label="開啟後台選單" aria-expanded="false">☰</button>
+        <h2 id="adminTitle">📊 數據儀表板</h2>
+        <div class="live-pill" title="模擬即時在線訪客">
+          <span class="live-dot" aria-hidden="true"></span> 即時在線 <b id="onlineCount">—</b> 人
+        </div>
+      </header>
+
+      <!-- 儀表板 -->
+      <section class="admin-panel" id="panel-dashboard">
+        <div class="dash-controls card">
+          <div class="control-group" role="group" aria-label="日期範圍">
+            <span>日期範圍</span>
+            <div class="seg" id="rangeSeg">
+              <button type="button" data-range="7">7 天</button>
+              <button type="button" data-range="30" class="active">30 天</button>
+              <button type="button" data-range="90">90 天</button>
+            </div>
+          </div>
+          <label class="control-group">內容分類
+            <select id="dashCategory" aria-label="儀表板分類篩選">
+              <option value="all">全部分類</option>
+              <option value="浪浪救援">浪浪救援</option>
+              <option value="野生保育">野生保育</option>
+              <option value="海洋保育">海洋保育</option>
+              <option value="寵物照護">寵物照護</option>
+              <option value="法規教育">法規教育</option>
+            </select>
+          </label>
+          <label class="control-group">流量管道
+            <select id="dashChannel" aria-label="儀表板管道篩選">
+              <option value="all">全部管道</option>
+              <option value="search">搜尋</option>
+              <option value="social">社群</option>
+              <option value="direct">直接造訪</option>
+            </select>
+          </label>
+          <p class="dash-note">切換任一條件，KPI、圖表與通報表會同步重新計算（示範模擬數據）。</p>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="dash-grid">
+          <div class="card chart-card chart-wide">
+            <div class="chart-head">
+              <h3>📈 流量趨勢</h3>
+              <div class="legend" id="lineLegend">
+                <button type="button" class="legend-item active" data-series="views"><i class="swatch sw-views"></i>總瀏覽</button>
+                <button type="button" class="legend-item active" data-series="reads"><i class="swatch sw-reads"></i>文章閱讀</button>
+              </div>
+            </div>
+            <div class="chart-box" id="lineChartBox">
+              <svg id="lineChart" role="img" aria-label="總瀏覽與文章閱讀趨勢折線圖"></svg>
+              <div class="chart-tooltip" id="lineTooltip" hidden></div>
+            </div>
+            <p class="chart-hint">滑鼠移到圖上查看每日數據；點圖例可開關曲線。</p>
+          </div>
+
+          <div class="card chart-card">
+            <h3>🍩 文章分類閱讀佔比</h3>
+            <div class="donut-wrap">
+              <svg id="donutChart" viewBox="0 0 200 200" role="img" aria-label="文章分類閱讀佔比圓環圖"></svg>
+              <div class="donut-center" id="donutCenter"></div>
+            </div>
+            <ul class="donut-legend" id="donutLegend"></ul>
+          </div>
+
+          <div class="card chart-card">
+            <h3>📊 每週通報 vs 送養</h3>
+            <div class="chart-box" id="barChartBox">
+              <svg id="barChart" role="img" aria-label="每週通報與送養長條圖"></svg>
+              <div class="chart-tooltip" id="barTooltip" hidden></div>
+            </div>
+            <div class="legend static">
+              <span class="legend-item"><i class="swatch sw-reports"></i>通報案件</span>
+              <span class="legend-item"><i class="swatch sw-adoptions"></i>送養成功</span>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <h3>🔥 一週活躍熱力圖</h3>
+            <div class="heatmap" id="heatmap" role="img" aria-label="一週各時段活躍度熱力圖"></div>
+            <div class="heatmap-legend"><span>較少</span><i class="heat-0"></i><i class="heat-1"></i><i class="heat-2"></i><i class="heat-3"></i><i class="heat-4"></i><span>熱絡</span></div>
+          </div>
+
+          <div class="card chart-card">
+            <h3>🎯 年度目標進度</h3>
+            <div class="goals" id="goalList"></div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-head">
+              <h3>⚡ 即時動態</h3>
+              <button class="btn btn-small btn-ghost" id="feedToggle" type="button" aria-pressed="false">⏸ 暫停</button>
+            </div>
+            <ul class="live-feed" id="liveFeed" aria-live="off"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 內容管理 -->
+      <section class="admin-panel" id="panel-content" hidden>
+        <div class="card">
+          <div class="chart-head">
+            <h3>📝 知識專欄文章</h3>
+            <div class="head-actions">
+              <button class="btn btn-small btn-ghost" id="resetArticlesBtn" type="button">↺ 重置為預設文章</button>
+              <button class="btn btn-small btn-primary" id="newArticleBtn" type="button">＋ 新增文章</button>
+            </div>
+          </div>
+          <p class="dash-note">新增、編輯或刪除後，前台「知識專欄」會立即同步（保存在 localStorage）。</p>
+          <div class="table-wrap">
+            <table class="data-table" id="contentTable">
+              <thead><tr><th>標題</th><th>分類</th><th>發布日期</th><th>閱讀數</th><th>操作</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 通報管理 -->
+      <section class="admin-panel" id="panel-reports" hidden>
+        <div class="card">
+          <div class="chart-head">
+            <h3>🚨 通報案件管理</h3>
+            <div class="head-actions">
+              <label class="search-box"><span aria-hidden="true">🔍</span>
+                <input type="search" id="reportSearch" placeholder="搜尋地點／類型／描述…" aria-label="搜尋通報案件">
+              </label>
+              <button class="btn btn-small btn-primary" id="exportCsvBtn" type="button">⬇ 匯出 CSV</button>
+            </div>
+          </div>
+          <p class="dash-note" id="reportTableNote"></p>
+          <div class="table-wrap">
+            <table class="data-table" id="reportTable">
+              <thead>
+                <tr>
+                  <th><button type="button" class="th-sort" data-sort="id">編號 ↕</button></th>
+                  <th><button type="button" class="th-sort" data-sort="date">日期 ↕</button></th>
+                  <th>類型</th><th>地點</th><th>描述</th>
+                  <th><button type="button" class="th-sort" data-sort="urgency">緊急度 ↕</button></th>
+                  <th>狀態</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- 文章編輯 Modal -->
+<div class="modal-backdrop" id="editBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <button class="modal-close" id="editClose" aria-label="關閉編輯視窗">✕</button>
+    <h3 id="editTitle">新增文章</h3>
+    <form id="articleForm" novalidate>
+      <input type="hidden" id="artId">
+      <label>標題 <input type="text" id="artTitle" required placeholder="文章標題"></label>
+      <div class="form-row">
+        <label>分類
+          <select id="artCat">
+            <option>浪浪救援</option><option>野生保育</option><option>海洋保育</option>
+            <option>寵物照護</option><option>法規教育</option>
+          </select>
+        </label>
+        <label>發布日期 <input type="date" id="artDate" required></label>
+      </div>
+      <label>摘要 <input type="text" id="artExcerpt" required placeholder="一句話摘要"></label>
+      <label>封面圖片網址 <input type="url" id="artImg" placeholder="https://…（留空使用預設圖）"></label>
+      <label>內文（段落之間空一行） <textarea id="artBody" rows="7" required placeholder="文章內容…"></textarea></label>
+      <p class="form-error" id="artError" role="alert" hidden></p>
+      <button class="btn btn-primary btn-block" type="submit">儲存文章</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
