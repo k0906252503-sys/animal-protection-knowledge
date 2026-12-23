@@ -1231,6 +1231,7 @@ function init(){
   });
   $("#articleForm").addEventListener("submit", handleArticleSubmit);
   $("#editClose").addEventListener("click", closeArticleForm);
+  $("#editCancel").addEventListener("click", closeArticleForm);
   $("#editBackdrop").addEventListener("click", function(ev){
     if(ev.target === this) closeArticleForm();
   });

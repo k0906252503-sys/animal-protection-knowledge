@@ -400,6 +400,7 @@
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
     <button class="modal-close" id="editClose" aria-label="關閉編輯視窗">✕</button>
     <h3 id="editTitle">新增文章</h3>
+    <p class="modal-hint">這是管理者新增／編輯文章用的表單，不需要填寫也可以直接按「取消」或右上角 ✕ 關閉，回到網站繼續瀏覽。</p>
     <form id="articleForm" novalidate>
       <input type="hidden" id="artId">
       <label>標題 <input type="text" id="artTitle" required placeholder="文章標題"></label>
@@ -416,7 +417,10 @@
       <label>封面圖片網址 <input type="url" id="artImg" placeholder="https://…（留空使用預設圖）"></label>
       <label>內文（段落之間空一行） <textarea id="artBody" rows="7" required placeholder="文章內容…"></textarea></label>
       <p class="form-error" id="artError" role="alert" hidden></p>
-      <button class="btn btn-primary btn-block" type="submit">儲存文章</button>
+      <div class="form-row">
+        <button class="btn btn-ghost btn-block" type="button" id="editCancel">取消，不填了</button>
+        <button class="btn btn-primary btn-block" type="submit">儲存文章</button>
+      </div>
     </form>
   </div>
 </div>

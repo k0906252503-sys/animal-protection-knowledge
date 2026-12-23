@@ -166,6 +166,7 @@ label input,label select,label textarea{margin-top:6px;font-weight:400}
 .reader-inner{padding:28px 36px 36px}
 .reader-inner p{color:#3c4a40}
 .modal-close{position:absolute;top:14px;right:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:none;background:rgba(255,255,255,.95);font-size:1rem;box-shadow:var(--shadow-sm)}
+.modal-hint{color:var(--muted,#5c6b60);font-size:.92rem;margin:0 0 16px;line-height:1.6}
 .toast-wrap{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:200;display:grid;gap:10px;justify-items:center}
 .toast{background:var(--forest);color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:var(--shadow);animation:fadeUp .3s ease;max-width:92vw;text-align:center}
 .toast.warn{background:var(--amber-2)}
